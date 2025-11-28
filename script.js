@@ -19,7 +19,7 @@ window.addEventListener('load', () => {
 });
 
 // Efeito de partículas de fundo
-const particlesContainer = document.getElementById('particles-js');
+const particlesContainer = document.getElementById('particlesBackground');
 if (particlesContainer) {
     for (let i = 0; i < 50; i++) {
         const particle = document.createElement('div');
@@ -40,20 +40,46 @@ if (particlesContainer) {
     }
 }
 
+// Menu Hamburguer
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            // Animação do hamburger
+            const spans = hamburger.querySelectorAll('span');
+            if (navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Fecha o menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const spans = hamburger.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+    }
+});
 
 // Efeito hover nos links e botões
-const hoverElements = document.querySelectorAll('a, button, .service-card, .tech-item, .founder-card, .produto-card');
+const hoverElements = document.querySelectorAll('a, button, .service-card, .tech-item');
 
 hoverElements.forEach(element => {
     element.addEventListener('mouseenter', () => {
-        if (cursor) cursor.style.transform = 'scale(1.5)';
-        if (cursorFollower) cursorFollower.style.transform = 'scale(1.5)';
-        element.style.cursor = 'none';
-    });
-
-    element.addEventListener('mouseleave', () => {
-        if (cursor) cursor.style.transform = 'scale(1)';
-        if (cursorFollower) cursorFollower.style.transform = 'scale(1)';
+        element.style.cursor = 'pointer';
     });
 });
 
@@ -64,7 +90,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
             target.scrollIntoView({
-                behavior: 'smooth'
+                behavior: 'smooth',
+                block: 'start'
             });
         }
     });
@@ -79,11 +106,11 @@ if (header) {
         const currentScroll = window.pageYOffset;
         
         if (currentScroll <= 0) {
-            header.style.background = 'rgba(11, 25, 48, 0.8)';
+            header.style.background = 'rgba(11, 25, 48, 0.9)';
         } else if (currentScroll > lastScroll) {
             header.style.background = 'rgba(11, 25, 48, 0.95)';
         } else {
-            header.style.background = 'rgba(11, 25, 48, 0.8)';
+            header.style.background = 'rgba(11, 25, 48, 0.9)';
         }
         
         lastScroll = currentScroll;
@@ -91,7 +118,7 @@ if (header) {
 }
 
 // Botões com efeito de ripple
-const buttons = document.querySelectorAll('.primary-btn, .secondary-btn, .contact-btn, .submit-btn, .cta-button');
+const buttons = document.querySelectorAll('.primary-btn, .secondary-btn, .submit-btn, .product-btn');
 
 buttons.forEach(button => {
     button.addEventListener('click', function(e) {
@@ -127,6 +154,11 @@ if (form) {
                 input.parentElement.classList.remove('focused');
             }
         });
+
+        // Verifica se o campo já tem valor ao carregar a página
+        if (input.value) {
+            input.parentElement.classList.add('focused');
+        }
     });
 
     form.addEventListener('submit', (e) => {
@@ -137,35 +169,26 @@ if (form) {
             const originalText = submitBtn.innerHTML;
             
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
             
+            // Simulação de envio
             setTimeout(() => {
                 submitBtn.innerHTML = '<i class="fas fa-check"></i> Mensagem Enviada!';
-                form.reset();
                 
                 setTimeout(() => {
                     submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    form.reset();
+                    
+                    // Remove a classe focused de todos os campos
+                    inputs.forEach(input => {
+                        input.parentElement.classList.remove('focused');
+                    });
                 }, 2000);
             }, 1500);
         }
     });
 }
-
-// Efeito parallax nas imagens dos fundadores
-const founderImages = document.querySelectorAll('.founder-image');
-
-founderImages.forEach(image => {
-    image.addEventListener('mousemove', (e) => {
-        const rect = image.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / 30;
-        const y = (e.clientY - rect.top) / 30;
-
-        image.style.transform = `translate(${x}px, ${y}px)`;
-    });
-
-    image.addEventListener('mouseleave', () => {
-        image.style.transform = 'translate(0, 0)';
-    });
-});
 
 // Função para criar partículas de transição
 function createTransitionParticles() {
@@ -177,7 +200,7 @@ function createTransitionParticles() {
     
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
-        particle.classList.add('transition-particle');
+        particle.classList.add('particle');
         
         const size = Math.random() * 5 + 3;
         particle.style.width = `${size}px`;
@@ -192,9 +215,7 @@ function createTransitionParticles() {
 }
 
 // Função para iniciar a transição de página
-function startPageTransition(e, targetUrl) {
-    if (e) e.preventDefault();
-    
+function startPageTransition(targetUrl) {
     const pageTransition = document.getElementById('pageTransition');
     const transitionProgress = document.getElementById('transitionProgress');
     
@@ -225,52 +246,80 @@ function startPageTransition(e, targetUrl) {
     requestAnimationFrame(animateProgress);
 }
 
-// Configurar transições de página para produto.html
+// Configurar transições de página
 function setupPageTransitions() {
-    const links = document.querySelectorAll('a[href="produto.html"], a[href*="produto.html"]');
+    const links = document.querySelectorAll('a[href="produto.html"], a[href="quemsomos.html"]');
     
     links.forEach(link => {
         if (link.target !== '_blank') {
             link.addEventListener('click', function(e) {
-                startPageTransition(e, this.href);
+                e.preventDefault();
+                startPageTransition(this.href);
             });
         }
     });
-    
-    // Configurar botão especial se existir
-    const produtoBtn = document.querySelector('.hero .secondary-btn, .produto-btn');
-    if (produtoBtn) {
-        produtoBtn.addEventListener('click', function(e) {
-            startPageTransition(e, 'produto.html');
-        });
-    }
 }
 
 // Substitui o número do WhatsApp
 function setupWhatsAppLinks() {
     const whatsappNumber = '5511978073711';
-    const whatsappLinks = document.querySelectorAll('a[href*="5511978073711"]');
+    const whatsappLinks = document.querySelectorAll('a[href*="wa.me"]');
     
     whatsappLinks.forEach(link => {
-        link.href = link.href.replace('5511978073711', whatsappNumber);
+        if (link.href.includes('wa.me')) {
+            link.href = `https://wa.me/${whatsappNumber}`;
+        }
     });
 }
 
 // Inicialização quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', function() {
-    const hamburger = document.getElementById('hamburgerBtn');
-    const navLinks = document.querySelector('.nav-links');
-    hamburger.addEventListener('click', function() {
-        navLinks.classList.toggle('active');
-    });
-    // Fecha o menu ao clicar em um link
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-        });
-    });
-    
     setupPageTransitions();
     setupWhatsAppLinks();
     createTransitionParticles();
+});
+
+// Efeito de digitação para elementos com classe typewriter
+function initTypewriter() {
+    const typewriterElements = document.querySelectorAll('.typewriter');
+    typewriterElements.forEach((element, index) => {
+        // Já está sendo animado via CSS, esta função é para extensibilidade
+    });
+}
+
+// Inicializar quando a página carregar
+window.addEventListener('load', initTypewriter);
+
+// Efeito de parallax suave
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const parallaxElements = document.querySelectorAll('.service-card, .tech-item, .team-member, .value-card');
+    
+    parallaxElements.forEach(element => {
+        const speed = 0.03;
+        const yPos = -(scrolled * speed);
+        element.style.transform = `translateY(${yPos}px)`;
+    });
+});
+
+// Intersection Observer para animações suaves
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+        }
+    });
+}, observerOptions);
+
+// Observar elementos para animação
+document.addEventListener('DOMContentLoaded', () => {
+    const animateElements = document.querySelectorAll('.service-card, .tech-item, .team-member, .value-card');
+    animateElements.forEach(el => {
+        observer.observe(el);
+    });
 });

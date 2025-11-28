@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORBIX - Inovação Digital & Tecnologia</title>
+    <title>ORBIX - Soluções Digitais Inteligentes</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
-    
-
     <!-- Loader -->
     <div id="loader" class="loader">
         <div class="loader-content">
@@ -20,9 +18,7 @@
         </div>
     </div>
 
-
     <!-- Header -->
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
     <header class="header">
         <nav class="nav-container">
             <div class="logo">
@@ -36,10 +32,10 @@
                 <a href="#contato" class="nav-link">Contato</a>
             </div>
             <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
-    <span></span>
-    <span></span>
-    <span></span>
-</button>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </nav>
     </header>
 
@@ -49,88 +45,80 @@
             <h1 class="typewriter">Transformando o Futuro</h1>
             <p class="hero-subtitle">Desenvolvimento de software de alto impacto</p>
             <div class="hero-cta">
-                <button class="secondary-btn transition-link" onclick="startPortfolioTransition()">
-                    <span>Ver Produtos</span>              
-                    <i class="fas fa-arrow-right"></i>
+                <button class="primary-btn" onclick="startPageTransition('produto.html')">
+                    <i class="fas fa-rocket"></i>
+                    <span>Ver Produtos</span>
                 </button>
+                <a href="#contato" class="secondary-btn">
+                    <i class="fas fa-comment"></i>
+                    <span>Fale Conosco</span>
+                </a>
             </div>
         </div>
-        <div class="hero-right">
+        <div class="hero-visual">
             <div class="tech-sphere"></div>
-            <div class="floating-quote">
-                <div class="quote-card">
-                    <p class="quote-text">"O código é poesia em movimento."</p>
-                    <span class="quote-author">- Linus Torvalds</span>
+            <div class="floating-elements">
+                <div class="floating-element" style="--delay: 0s;">
+                    <i class="fab fa-react"></i>
                 </div>
-                <div class="quote-card" style="animation-delay: 4s;">
-                    <p class="quote-text">"Simplicidade é a sofisticação suprema."</p>
-                    <span class="quote-author">- Leonardo da Vinci</span>
+                <div class="floating-element" style="--delay: 1s;">
+                    <i class="fab fa-js"></i>
                 </div>
-                <div class="quote-card" style="animation-delay: 8s;">
-                    <p class="quote-text">"A tecnologia move o mundo."</p>
-                    <span class="quote-author">- Steve Jobs</span>
+                <div class="floating-element" style="--delay: 2s;">
+                    <i class="fab fa-python"></i>
+                </div>
+                <div class="floating-element" style="--delay: 3s;">
+                    <i class="fas fa-database"></i>
                 </div>
             </div>
         </div>
     </section>
 
-
-    <!-- Serviços Section -->
+    <!-- Services Section -->
     <section id="servicos" class="servicos">
         <div class="section-header">
-            <h2>Nossas Soluções</h2>
-            <p>Tecnologia de ponta para seu negócio</p>
+            <h2 data-aos="fade-up">Nossas Soluções</h2>
+            <p data-aos="fade-up" data-aos-delay="200">Tecnologia de ponta para impulsionar seu negócio</p>
         </div>
         <div class="services-grid">
-            <div class="service-card" data-aos="zoom-in">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
                 <div class="service-icon">
-                    <i class="fas fa-globe"></i>
+                    <i class="fas fa-code"></i>
                 </div>
-                <h3>Web Apps</h3>
-                <p>Aplicações web escaláveis e responsivas com as últimas tecnologias.</p>
-                <div class="service-hover">
-                    <ul>
-                        <li>React & Tailwind</li>
-                        <li>JS & Python</li>
-                        <li>Node.js & Python</li>
-                        <li>MongoDB & MySQL</li>
-                    </ul>
+                <h3>Desenvolvimento Web</h3>
+                <p>Sites e aplicações web modernas com as melhores tecnologias do mercado</p>
+                <div class="service-tech">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">MongoDB</span>
                 </div>
+                <div class="card-hover-effect"></div>
             </div>
-            <div class="service-card indisponivel" data-aos="zoom-in" data-aos-delay="100">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
                 <div class="service-icon">
                     <i class="fas fa-mobile-alt"></i>
                 </div>
-                <h3>Mobile Apps</h3>
-                <p>Apps nativos e híbridos com performance excepcional.</p>
-                <div class="service-hover">
-                    <ul>
-                        <li>React Native</li>
-                        <li>Figma</li>
-                        <li>Android</li>
-                    </ul>
+                <h3>Apps Mobile</h3>
+                <p>Aplicativos nativos e híbridos para iOS e Android</p>
+                <div class="service-tech">
+                    <span class="tech-tag">React Native</span>
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Kotlin</span>
                 </div>
-                <div class="service-indisponivel-msg">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    Indisponível temporariamente
-                </div>
+                <div class="card-hover-effect"></div>
             </div>
-            <div class="service-card indisponivel" data-aos="zoom-in" data-aos-delay="200">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="500">
                 <div class="service-icon">
-                    <i class="fa-solid fa-clipboard"></i>
+                    <i class="fas fa-chart-line"></i>
                 </div>
-                <h3>Dashboards</h3>
-                <p>Dashboards e Automações de processos</p>
-                <div class="service-hover">
-                    <ul>
-                        <li>Power BI</li>
-                        <li>Twilio & N8n</li>
-                    </ul>
+                <h3>Dashboards & BI</h3>
+                <p>Visualização de dados e business intelligence para decisões estratégicas</p>
+                <div class="service-tech">
+                    <span class="tech-tag">Power BI</span>
+                    <span class="tech-tag">Tableau</span>
+                    <span class="tech-tag">Python</span>
                 </div>
-                <div class="service-indisponivel-msg">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    Indisponível temporariamente
-                </div>
+                <div class="card-hover-effect"></div>
             </div>
         </div>
     </section>
@@ -138,133 +126,184 @@
     <!-- Tech Stack Section -->
     <section id="tecnologias" class="tech-stack">
         <div class="section-header">
-            <h2>Nossa Stack</h2>
-            <p>Tecnologias que utilizamos</p>
+            <h2 data-aos="fade-up">Tecnologias que Dominamos</h2>
+            <p data-aos="fade-up" data-aos-delay="200">Utilizamos as ferramentas mais modernas do mercado</p>
         </div>
-        <div class="tech-container">
-            <div class="tech-category" data-aos="fade-up">
-                <h3>Frontend</h3>
-                <div class="tech-grid">
-                    <div class="tech-item">HTML5</div>
-                    <div class="tech-item">CSS/Tailwind</div>
-                    <div class="tech-item">JavaScript</div>
-                    <div class="tech-item">Python</div>
-                </div>
-            </div>
-            <div class="tech-category" data-aos="fade-up" data-aos-delay="100">
-                <h3>Backend</h3>
-                <div class="tech-grid">
-                    <div class="tech-item">Python</div>
-                    <div class="tech-item">Node.js</div>
-                    <div class="tech-item">Chat Bot</div>
-                </div>
-            </div>
-            <div class="tech-category" data-aos="fade-up" data-aos-delay="200">
-                <h3>Database</h3>
-                <div class="tech-grid">
-                    <div class="tech-item">MongoDB</div>
-                    <div class="tech-item">MySQL</div>
-                    <div class="tech-item">SQL Server</div>
-                </div>
-            </div>
+        <div class="tech-grid">
             <div class="tech-category" data-aos="fade-up" data-aos-delay="300">
-                <h3>Mobile</h3>
-                <div class="tech-grid">
-                    <div class="tech-item">Kodular</div>
+                <h3>Frontend</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fab fa-react"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-vuejs"></i>
+                        <span>Vue.js</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-angular"></i>
+                        <span>Angular</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
                 </div>
             </div>
-                <div class="tech-category" data-aos="fade-up" data-aos-delay="200">
-                    <h3>Dashboard</h3>
-                    <div class="tech-grid">
-                        <div class="tech-item">Power BI</div>
+            <div class="tech-category" data-aos="fade-up" data-aos-delay="400">
+                <h3>Backend</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fab fa-node-js"></i>
+                        <span>Node.js</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-java"></i>
+                        <span>Java</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-server"></i>
+                        <span>.NET</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-category" data-aos="fade-up" data-aos-delay="500">
+                <h3>Mobile</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fab fa-react"></i>
+                        <span>React Native</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-android"></i>
+                        <span>Android</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-apple"></i>
+                        <span>iOS</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-flutter"></i>
+                        <span>Flutter</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contato Section -->
+    <!-- Contact Section -->
     <section id="contato" class="contato">
         <div class="contact-container">
             <div class="contact-info" data-aos="fade-right">
                 <h2>Vamos Conversar?</h2>
-                <p>Estamos prontos para transformar suas ideias em realidade.</p>
+                <p>Pronto para transformar sua ideia em realidade? Entre em contato conosco.</p>
                 <div class="contact-methods">
                     <a href="mailto:orbixdigital.tech@gmail.com" class="contact-method">
-                        <i class="far fa-envelope"></i>
+                        <i class="fas fa-envelope"></i>
                         <span>orbixdigital.tech@gmail.com</span>
                     </a>
-                    <a href="tel:+5511978073711" class="contact-method">
-                        <i class="fas fa-phone"></i>
-                        <span>11 97807-3711</span>
+                    <a href="https://wa.me/5511978073711" class="contact-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>(11) 97807-3711</span>
+                    </a>
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>São Paulo, Brasil</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/orbix_techlab/" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/orbixtech" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-linkedin"></i>
                     </a>
                 </div>
             </div>
-        </div>
-           <form class="contact-form" data-aos="fade-left" action="https://formsubmit.co/orbixdigital.tech@gmail.com" method="POST">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_subject" value="Novo contato do site ORBIX!">
-<input type="hidden" name="_autoresponse" value="Obrigado por nos contatar! Responderemos em até 24h.">
-    <div class="form-group">
-        <input type="text" name="name" required>
-        <label>Nome</label>
-    </div>
-    <div class="form-group">
-        <input type="email" name="email" required>
-        <label>E-mail</label>
-    </div>
-    <div class="form-group">
-    <input type="tel" name="Telefone">
-    <label>Telefone</label>
-</div>
-    <div class="form-group">
-        <textarea name="message" required></textarea>
-        <label>Mensagem</label>
-    </div>
-    <button type="submit" class="submit-btn">
-        <span>Enviar Mensagem</span>
-        <i class="fas fa-paper-plane"></i>
-    </button>
-</form>
+            <form class="contact-form" data-aos="fade-left" action="https://formsubmit.co/orbixdigital.tech@gmail.com" method="POST">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="Novo contato do site ORBIX!">
+                <input type="hidden" name="_autoresponse" value="Obrigado por nos contatar! Responderemos em até 24h.">
+                
+                <div class="form-group">
+                    <input type="text" name="name" required>
+                    <label>Nome Completo</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" required>
+                    <label>E-mail</label>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone">
+                    <label>Telefone</label>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" required rows="5"></textarea>
+                    <label>Mensagem</label>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar Mensagem
+                </button>
+            </form>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">ORBIX</div>
-                    <p>Transformando o futuro através da tecnologia.</p>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="favicon.svg" alt="ORBIX">
+                    <span>ORBIX</span>
                 </div>
-                
-                    <div class="footer-section">
-                        <h4>Social</h4>
-                        <div class="social-links">
-                            <a href="https://www.instagram.com/orbix_techlab/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                            <a href="https://github.com/orbixtech" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
+                <p>Transformando o futuro através da tecnologia de ponta.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <a href="#home">Home</a>
+                    <a href="quemsomos.html">Quem Somos</a>
+                    <a href="produto.html">Produtos</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <a href="mailto:Orbixdigital.tech@gmail.com">orbixdigital.tech@gmail.com</a>
+                    <a href="https://wa.me/5511978073711">(11) 97807-3711</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 ORBIX. Todos os direitos reservados.</p>
-            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ORBIX. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="script.js"></script>
-    
-    <!-- Transição Premium -->
-<div class="page-transition" id="pageTransition">
-    <div class="transition-particles" id="transitionParticles"></div>
-    <img src="favicon.svg" alt="ORBIX" class="transition-logo">
-    <div class="transition-progress">
-        <div class="transition-progress-bar">
-            <div class="transition-progress-fill" id="transitionProgress"></div>
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition">
+        <div class="transition-particles" id="transitionParticles"></div>
+        <div class="transition-content">
+            <img src="favicon.svg" alt="ORBIX" class="transition-logo">
+            <div class="transition-progress">
+                <div class="transition-progress-bar">
+                    <div class="transition-progress-fill" id="transitionProgress"></div>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particlesBackground"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
