@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="about.page_title">About Us - ORBIX</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="orbix-logo">ORBIX</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <img class="logo-img" src="favicon.svg" alt="Orbix Logo">
+                <div class="logo-glow"></div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link" data-i18n="menu.home">Home</a>
+                <a href="quemsomos.html" class="nav-link" data-i18n="menu.about">Who We Are</a>
+                <a href="produto.html" class="nav-link" data-i18n="menu.products">Products</a>
+                <a href="index.html#contato" class="nav-link" data-i18n="menu.contact">Contact</a>
+            </div>
+            <!-- Botão de troca de idioma -->
+            <button id="language-switcher" onclick="toggleLanguage()" class="secondary-btn language-switcher" style="margin-left: 15px;">
+                Português
+            </button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 data-aos="fade-up" data-i18n="about.hero_title">Who We Are</h1>
+            <p data-aos="fade-up" data-aos-delay="200" data-i18n="about.hero_subtitle">Discover the story behind ORBIX</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text" data-aos="fade-right">
+                    <h2 data-i18n="about.history_title">Our History</h2>
+                    <p data-i18n="about.history_p1">
+                        ORBIX was born from a passion for technology and the desire to transform 
+                        ideas into innovative digital solutions. Founded in 2025, our 
+                        journey began with a small group of visionaries 
+                        who believed in the power of technology to change the world.
+                    </p>
+                    <p data-i18n="about.history_p2">
+                        Our mission is to simplify technological complexity, offering 
+                        accessible, high-quality solutions for companies of all sizes. 
+                        We believe technology should be an enabler, not a barrier.
+                    </p>
+                    <p data-i18n="about.history_p3">
+                        With a customer-centered approach, we develop each project 
+                        with attention to detail, ensuring every solution perfectly 
+                        meets each business's specific needs.
+                    </p>
+                </div>
+                <div class="about-stats" data-aos="fade-left">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label" data-i18n="about.stats_projects">Projects Delivered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1+</div>
+                        <div class="stat-label" data-i18n="about.stats_years">Years of Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label" data-i18n="about.stats_clients">Satisfied Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label" data-i18n="about.stats_techs">Technologies Mastered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 data-aos="fade-up" data-i18n="about.team_title">Our Team</h2>
+            <div>
+
+            </div>
+            <div class="team-grid">
+                <div class="team-member" data-aos="fade-up" data-aos-delay="300">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 data-i18n="about.team_member_1_name">João Paulo</h3>
+                        <p class="member-role" data-i18n="about.team_member_1_role">CEO & Founder</p>
+                        <p class="member-desc" data-i18n="about.team_member_1_desc">
+                            Visionary and strategist with over 5 years of experience 
+                            in software development and project management.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag" data-i18n="about.team_skill_leadership">Leadership</span>
+                            <span class="skill-tag" data-i18n="about.team_skill_strategy">Strategy</span>
+                            <span class="skill-tag" data-i18n="about.team_skill_innovation">Innovation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member" data-aos="fade-up" data-aos-delay="400">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 data-i18n="about.team_member_2_name">Eshley Ferreira</h3>
+                        <p class="member-role" data-i18n="about.team_member_2_role">Graphic Design Director</p>
+                        <p class="member-desc" data-i18n="about.team_member_2_desc">
+                            High-level design specialist, enhancing your company's image 
+                            with logos, prints, flyers, banners, and more.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Adobe Photoshop</span>
+                            <span class="skill-tag">Paint Tool Sai 2</span>
+                            <span class="skill-tag" data-i18n="about.team_skill_creativity">Creativity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member" data-aos="fade-up" data-aos-delay="500">
+                    <div class="member-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 data-i18n="about.team_member_3_name">Ryan Arruda</h3>
+                        <p class="member-role" data-i18n="about.team_member_3_role">Backend - Databases</p>
+                        <p class="member-desc" data-i18n="about.team_member_3_desc">
+                            Full-stack developer with expertise in databases and back-end programming,
+                            creating high-performance solutions for web and mobile applications.
+                        </p>
+                        <div class="member-skills">
+                            <span class="skill-tag" data-i18n="about.team_skill_python">Python</span>
+                            <span class="skill-tag" data-i18n="about.team_skill_sql">SQL</span>
+                            <span class="skill-tag" data-i18n="about.team_skill_mobile">Mobile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2 data-aos="fade-up" data-i18n="about.values_title">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 data-i18n="about.value_innovation_title">Innovation</h3>
+                    <p data-i18n="about.value_innovation_text">
+                        We constantly seek new technologies and methodologies 
+                        to deliver creative and efficient solutions.
+                    </p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 data-i18n="about.value_transparency_title">Transparency</h3>
+                    <p data-i18n="about.value_transparency_text">
+                        We maintain clear and honest communication in every project, 
+                        building trustworthy relationships with our clients.
+                    </p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="value-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 data-i18n="about.value_quality_title">Quality</h3>
+                    <p data-i18n="about.value_quality_text">
+                        We are committed to excellence in every detail, from 
+                        planning to final delivery.
+                    </p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-i18n="about.value_collaboration_title">Collaboration</h3>
+                    <p data-i18n="about.value_collaboration_text">
+                        We believe in the power of teamwork and knowledge sharing 
+                        to achieve extraordinary results.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="favicon.svg" alt="ORBIX">
+                    <span>ORBIX</span>
+                </div>
+                <p>Transformando o futuro através da tecnologia de ponta.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <a href="index.html">Home</a>
+                    <a href="produto.html">Produtos</a>
+                    <a href="index.html#contato">Contato</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <a href="mailto:orbixdigital.tech@gmail.com">orbixdigital.tech@gmail.com</a>
+                    <a href="https://wa.me/5511978073711">(11) 97807-3711</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ORBIX. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition">
+        <div class="transition-particles" id="transitionParticles"></div>
+        <div class="transition-content">
+            <img src="favicon.svg" alt="ORBIX" class="transition-logo">
+            <div class="transition-progress">
+                <div class="transition-progress-bar">
+                    <div class="transition-progress-fill" id="transitionProgress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particlesBackground"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script src="script/i18n.js"></script>
+</body>
+</html>

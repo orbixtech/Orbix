@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="products.page_title">ORBIX - Tech Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+       
+        
+        
+        .black-friday-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .black-friday-banner h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .black-friday-banner p {
+            font-size: 1rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .promo-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #FF0000;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            transform: rotate(5deg);
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+            z-index: 100;
+            animation: pulse-red 2s infinite;
+        }
+        
+        .promo-tag {
+            background: linear-gradient(135deg, #FF0000, #FF6B6B);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #9CA3AF;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        
+        .promo-price {
+            color: #FF0000;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .client-counter {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .counter-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FF0000;
+            display: block;
+        }
+        
+        .counter-text {
+            font-size: 0.9rem;
+            color: #9CA3AF;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes pulse-red {
+            0% { transform: rotate(5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+            100% { transform: rotate(5deg) scale(1); }
+        }
+        
+        /* Ajustes para o produto.html */
+        .products-hero {
+            min-height: 40vh;
+        }
+        
+        .product-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 2rem;
+        }
+        
+        .product-features {
+            margin: 1.5rem 0;
+        }
+        
+        .product-features span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-light);
+            transition: var(--transition);
+        }
+        
+        .product-features span:hover {
+            color: var(--color-light);
+            transform: translateX(5px);
+        }
+        
+        .product-features i {
+            color: var(--color-glow);
+        }
+        
+        .product-price {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-price {
+            background: rgba(79, 70, 229, 0.2);
+        }
+        
+        .price {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-glow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+        
+        .product-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .product-btn:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .product-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+        }
+        
+        .product-indisponivel-msg {
+            margin-top: 1.5rem;
+            color: #FFD600;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(255, 214, 0, 0.1);
+            border-radius: 8px;
+        }
+        
+        .indisponivel {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .indisponivel .product-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="orbix-logo">ORBIX</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <img class="logo-img" src="favicon.svg" alt="Orbix Logo">
+                <div class="logo-glow"></div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home" class="nav-link" data-i18n="menu.home">Home</a>
+                <a href="quemsomos.html" class="nav-link" data-i18n="menu.about">Who We Are</a>
+                <a href="produto.html" class="nav-link" data-i18n="menu.products">Products</a>
+                <a href="index.html#contato" class="nav-link" data-i18n="menu.contact">Contact</a>
+            </div>
+            <!-- Botão de troca de idioma -->
+            <button id="language-switcher" onclick="toggleLanguage()" class="secondary-btn language-switcher" style="margin-left: 15px;">
+                Português
+            </button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+
+    
+    <!-- Seção de Produtos -->
+    <section class="products-hero">
+        <div class="container">
+            <h1 data-aos="fade-up" data-i18n="products.hero_title">Our Solutions</h1>
+            <p data-aos="fade-up" data-aos-delay="200" data-i18n="products.hero_subtitle">Cutting-edge technology to boost your business</p>
+        </div>
+    </section>
+
+    <section class="products-grid">
+        <div class="container">
+            <div class="products-container">
+                <!-- Produto 1: Criação de Sites -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="promo-badge" data-i18n="products.badge_black_friday">BLACK FRIDAY</div>
+                    <div class="product-image">
+                        <img src="bistro.jpg" alt="Criação de Sites Profissionais">
+                    </div>
+                    <div class="product-content">
+                        <h3 data-i18n="products.product1_title">Professional Website Creation</h3>
+                        <p data-i18n="products.product1_desc">We build customized, responsive, and SEO-optimized websites that boost your online presence and results.</p>
+                        
+                        <div class="promo-tag" data-i18n="products.promo_tag">SPECIAL BLACK NOVEMBER OFFER</div>
+                        
+                        <div class="client-counter">
+                            <span class="counter-number">7</span>
+                            <span class="counter-text" data-i18n="products.counter_text">spots left</span>
+                        </div>
+                        
+                        <div class="product-features">
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product1_feat1">Modern and professional design</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product1_feat2">100% responsive (mobile-friendly)</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product1_feat3">Optimized for search engines</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product1_feat4">Social media integration</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product1_feat5">Specialized technical support</span></span>
+                        </div>
+                        
+                        <div class="product-price">
+                            <span class="original-price" data-i18n="products.product1_price_original">$160</span>
+                            <span class="promo-price" data-i18n="products.product1_price_promo">$80</span>
+                            <span class="payment" data-i18n="products.product1_payment">or $260 on card (up to 2x)</span>
+                        </div>
+                        
+                        <a href="https://wa.me/5511978073711?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20criação%20de%20sites%20profissionais" class="product-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> <span data-i18n="products.product1_button">Get Offer</span>
+                        </a>
+                        
+                        <div class="service-tech">
+                            <span class="tech-tag">HTML/CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">SEO</span>
+                            <span class="tech-tag">Design Responsivo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 2: Automação WhatsApp -->
+                <div class="product-card indisponivel" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="n8n.jpg" alt="Automação de WhatsApp com N8n" style="filter: grayscale(1) brightness(0.7);">
+                    </div>
+                    <div class="product-content">
+                        <h3 data-i18n="products.product2_title">WhatsApp Automation with N8n</h3>
+                        <p data-i18n="products.product2_desc">Automate your service to save time, improve client communication, and increase sales.</p>
+                        
+                        <div class="product-features">
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product2_feat1">Automatic replies for FAQs</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product2_feat2">Appointment scheduling</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product2_feat3">Integration with your CRM</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product2_feat4">Performance reports</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product2_feat5">Reduced service costs</span></span>
+                        </div>
+                        
+                        <div class="product-price">
+                            <span class="price" data-i18n="products.product2_price">Starting at $700</span>
+                        </div>
+                        
+                        <div class="product-indisponivel-msg">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span data-i18n="products.product2_unavailable">Temporarily unavailable</span>
+                        </div>
+                        
+                        <div class="service-tech">
+                            <span class="tech-tag">N8n</span>
+                            <span class="tech-tag">WhatsApp API</span>
+                            <span class="tech-tag">Automação</span>
+                            <span class="tech-tag">Workflows</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 3: Aplicativos com Kodular -->
+                <div class="product-card indisponivel" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image">
+                        <img src="kodular.jpeg" alt="Aplicativos com Kodular" style="filter: grayscale(1) brightness(0.7);">
+                    </div>
+                    <div class="product-content">
+                        <h3 data-i18n="products.product3_title">Apps with Kodular</h3>
+                        <p data-i18n="products.product3_desc">We create tailored apps to meet your business needs without complex coding.</p>
+                        
+                        <div class="product-features">
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product3_feat1">Fast and efficient development</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product3_feat2">Publishing to app stores</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product3_feat3">Integration with existing systems</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product3_feat4">Intuitive and friendly design</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product3_feat5">Maintenance and updates</span></span>
+                        </div>
+                        
+                        <div class="product-price">
+                            <span class="price" data-i18n="products.product3_price">Starting at $1,000</span>
+                            <span class="payment" data-i18n="products.product3_payment">or 4x of $250</span>
+                        </div>
+                        
+                        <div class="product-indisponivel-msg">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span data-i18n="products.product3_unavailable">Temporarily unavailable</span>
+                        </div>
+                        
+                        <div class="service-tech">
+                            <span class="tech-tag">Kodular</span>
+                            <span class="tech-tag">Android</span>
+                            <span class="tech-tag">iOS</span>
+                            <span class="tech-tag">App Development</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 4: Power BI -->
+                <div class="product-card indisponivel" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-image">
+                        <img src="BI.png" alt="Dashboards com Power BI" style="filter: grayscale(1) brightness(0.7);">
+                    </div>
+                    <div class="product-content">
+                        <h3 data-i18n="products.product4_title">Dashboards with Power BI</h3>
+                        <p data-i18n="products.product4_desc">We transform your data into clear and precise insights so you can make strategic decisions with confidence.</p>
+                        
+                        <div class="product-features">
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product4_feat1">Intuitive data visualization</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product4_feat2">Real-time reports</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product4_feat3">Integration with multiple data sources</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product4_feat4">Customized dashboards</span></span>
+                            <span><i class="fas fa-check"></i> <span data-i18n="products.product4_feat5">Training for your team</span></span>
+                        </div>
+                        
+                        <div class="product-price">
+                            <span class="price" data-i18n="products.product4_price">Starting at $750</span>
+                        </div>
+                        
+                        <div class="product-indisponivel-msg">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span data-i18n="products.product4_unavailable">Temporarily unavailable</span>
+                        </div>
+                        
+                        <div class="service-tech">
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">Data Visualization</span>
+                            <span class="tech-tag">Business Intelligence</span>
+                            <span class="tech-tag">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="favicon.svg" alt="ORBIX">
+                    <span>ORBIX</span>
+                </div>
+                <p>Transformando o futuro através da tecnologia de ponta.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <a href="index.html">Home</a>
+                    <a href="quemsomos.html">Quem Somos</a>
+                    <a href="produto.html">Produtos</a>
+                    <a href="index.html#contato">Contato</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <a href="mailto:orbixdigital.tech@gmail.com">orbixdigital.tech@gmail.com</a>
+                    <a href="https://wa.me/5511978073711">(11) 97807-3711</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ORBIX. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition">
+        <div class="transition-particles" id="transitionParticles"></div>
+        <div class="transition-content">
+            <img src="favicon.svg" alt="ORBIX" class="transition-logo">
+            <div class="transition-progress">
+                <div class="transition-progress-bar">
+                    <div class="transition-progress-fill" id="transitionProgress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-background" id="particlesBackground"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script src="script/i18n.js"></script>
+    <script>
+        // Contador para as vagas da promoção
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulação de contador (você pode conectar com um backend real)
+            let vagasRestantes = 7;
+            const counterElement = document.querySelector('.counter-number');
+            
+            // Simular diminuição de vagas ao longo do tempo
+            setInterval(() => {
+                if (vagasRestantes > 3) {
+                    vagasRestantes--;
+                    counterElement.textContent = vagasRestantes;
+                    
+                    // Adicionar efeito visual quando o número muda
+                    counterElement.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        counterElement.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }, 30000); // Diminui a cada 30 segundos para demonstração
+        });
+    </script>
+</body>
+</html>
